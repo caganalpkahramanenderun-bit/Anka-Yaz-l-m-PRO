@@ -1,24 +1,167 @@
-# Compiled class file
-*.class
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anka Yazılım PRO | Geleceğin Teknolojisi</title>
+    <style>
+        /* Genel Stil Ayarları */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #333; background-color: #f4f7f6; scroll-behavior: smooth; }
 
-# Log file
-*.log
+        /* Navigasyon Barı */
+        nav { background: #2c3e50; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav h1 { margin: 0; font-size: 1.5rem; letter-spacing: 1px; }
+        .nav-btn { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+        .nav-btn:hover { background: #2980b9; }
 
-# BlueJ files
-*.ctxt
+        /* Bölüm Düzenleri */
+        section { padding: 60px 10%; border-bottom: 1px solid #ddd; }
+        .container { max-width: 1200px; margin: auto; }
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+        /* AI Chat Bölümü */
+        #ai-section { display: flex; flex-direction: column; align-items: center; background: white; }
+        #chat { width: 100%; max-width: 500px; height: 400px; border: 1px solid #ddd; padding: 15px; overflow-y: auto; background: #fafafa; border-radius: 10px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); }
+        .kullanici { background: #c8e6c9; padding: 10px; border-radius: 12px 12px 0 12px; margin: 8px 0; text-align: right; margin-left: 20%; word-wrap: break-word; }
+        .bot { background: #bbdefb; padding: 10px; border-radius: 12px 12px 12px 0; margin: 8px 0; margin-right: 20%; word-wrap: break-word; }
+        .input-area { margin-top: 20px; display: flex; width: 100%; max-width: 500px; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+        .send-btn { background: #27ae60; color: white; border: none; padding: 0 20px; border-radius: 5px; cursor: pointer; }
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
+        /* Alt Bölümler */
+        #hakkimizda { background: #fff; }
+        #isbirligi { background: #f9f9f9; text-align: center; }
+        .link-box { display: inline-block; margin-top: 20px; padding: 15px 30px; background: white; border: 1px solid #3498db; border-radius: 8px; color: #3498db; text-decoration: none; font-weight: bold; }
+        .link-box:hover { background: #3498db; color: white; }
+    </style>
+</head>
+<body>
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+    <nav>
+        <h1>Anka Yazılım PRO</h1>
+        <a href="#ai-section" class="nav-btn">Yapay Zekaya Git</a>
+    </nav>
+
+    <section id="ai-section">
+        <h2>Anka AI Asistan 🤖</h2>
+        <div id="chat"></div>
+        <div class="input-area">
+            <input type="text" id="mesaj" placeholder="Anka AI'ya bir şeyler sor..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="gonder()">Gönder</button>
+        </div>
+    </section>
+
+    <section id="hakkimizda">
+        <div class="container">
+            <h2>Hakkımızda</h2>
+            <p>Anka Yazılım PRO, teknoloji dünyasında yenilikçi çözümler üretmek amacıyla <strong>Çağan Alp KAHRAMAN</strong> tarafından kurulmuştur. Yazılım geliştirme, yapay zeka entegrasyonları ve kullanıcı odaklı dijital deneyimler üzerine uzmanlaşmış bir oluşumdur.</p>
+            <p>Misyonumuz, karmaşık algoritmaları herkesin kullanabileceği kadar basit ve etkili araçlara dönüştürmektir.</p>
+        </div>
+    </section>
+
+    <section id="isbirligi">
+        <div class="container">
+            <h2>İşbirliklerimiz</h2>
+            <p>Gücümüzü paydaşlarımızla birleştiriyoruz. En önemli dijital iş ortağımız:</p>
+            <a href="https://www.ybg13.com" target="_blank" class="link-box">www.ybg13.com</a>
+        </div>
+    </section>
+
+    <script>
+        // 🎯 CEVAP HAVUZU
+        const cevaplar = {
+            selam: ["Merhaba! 😊", "Selam! Nasılsın?", "Hey! Buradayım 👋", "Merhaba dostum 😄"],
+            nasilsin: ["İyiyim! Sen nasılsın?", "Harikayım 😎", "Efsaneyim ✨ Peki ya sen?", "Fena değil, sen?", "Süperim! 💪"],
+            altmisyedi: ["6-7 Boyun ağrısı!!!", "Siiiiiix-seeeveeen!!!!!"],
+            ataturkdogdu: ["Atatürk'ün doğum tarihi 1881", "Tabii ki de 1881"],
+            oyun: ["Oyun oynamayı severim 🎮", "En sevdiğin oyun ne?", "Minecraft mı Roblox mu? 😄", "FPS mi seviyorsun?"],
+            adinne: ["Henüz bir adım yok. Ama bana Anka AI denmesinden hoşlanırım", "Adsızım ama bana bir takma ad takabilirsin Anka gibi..."],
+            senikimyaratti: ["Beni Anka Yazılım ve Anka Yazılım PRO'nun yöneticisi olan tam adıyla Çağan Alp KAHRAMAN kodladı"],
+            default: ["Tam anlamadım 🤔", "Biraz daha açık yazabilir misin?", "Öğreniyorum 😅"]
+        };
+
+        function rastgele(secenekler) {
+            return secenekler[Math.floor(Math.random() * secenekler.length)];
+        }
+
+        function scrollAlt() {
+            const chat = document.getElementById("chat");
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') gonder();
+        }
+
+        // 🧠 AI mantığı
+        function cevapVer(mesaj) {
+            mesaj = mesaj.toLowerCase();
+
+            if (mesaj.includes("saat kaç")) {
+                const simdi = new Date();
+                return `Şu an saat tam ${simdi.getHours().toString().padStart(2, '0')}:${simdi.getMinutes().toString().padStart(2, '0')} 🕒`;
+            }
+
+            // Mantık hatası düzeltildi: her biri için mesaj.includes eklenmeli
+            if (mesaj.includes("seni kim yarattı") || mesaj.includes("seni yaratan kim") || mesaj.includes("senin yaratıcın kim"))
+                return rastgele(cevaplar.senikimyaratti);
+
+            if (mesaj.includes("hava nasıl")) {
+                const durumlar = ["Güneşli ☀️", "Parçalı Bulutlu ⛅", "Yağmurlu 🌧️", "Biraz rüzgarlı 💨"];
+                const derece = Math.floor(Math.random() * 15) + 15;
+                return `Anka AI tahminine göre: ${rastgele(durumlar)} ve yaklaşık ${derece}°C.`;
+            }
+
+            if (mesaj.includes("tarih") || mesaj.includes("ayın kaçı")) {
+                const bugun = new Date();
+                return `Bugün ${bugun.toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' })}. 🗓️`;
+            }
+
+            if (mesaj.includes("hangi gün") || mesaj.includes("günlerden ne")) {
+                const gunler = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+                return `Bugün günlerden ${gunler[new Date().getDay()]}. 🌟`;
+            }
+
+            if (mesaj.includes("merhaba") || mesaj.includes("selam")) return rastgele(cevaplar.selam);
+            if (mesaj.includes("67") || mesaj.includes("6 7")) return rastgele(cevaplar.altmisyedi);
+            if (mesaj.includes("atatürk ne zaman doğdu")) return rastgele(cevaplar.ataturkdogdu);
+            if (mesaj.includes("nasılsın")) return rastgele(cevaplar.nasilsin);
+            if (mesaj.includes("adın ne") || mesaj.includes("ismin ne")) return rastgele(cevaplar.adinne);
+            if (mesaj.includes("oyun")) return rastgele(cevaplar.oyun);
+
+            return rastgele(cevaplar.default);
+        }
+
+        // 💬 Mesaj gönder
+        function gonder() {
+            let input = document.getElementById("mesaj");
+            let chat = document.getElementById("chat");
+            let mesaj = input.value.trim();
+            if (!mesaj) return;
+
+            // Kullanıcı mesajı
+            let user = document.createElement("div");
+            user.className = "kullanici";
+            user.innerText = mesaj;
+            chat.appendChild(user);
+            input.value = "";
+            scrollAlt();
+
+            // Yazıyor efekti
+            let typing = document.createElement("div");
+            typing.className = "bot";
+            typing.innerText = "Anka AI yazıyor...";
+            chat.appendChild(typing);
+            scrollAlt();
+
+            setTimeout(() => {
+                typing.remove();
+                let bot = document.createElement("div");
+                bot.className = "bot";
+                bot.innerText = cevapVer(mesaj);
+                chat.appendChild(bot);
+                scrollAlt();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
